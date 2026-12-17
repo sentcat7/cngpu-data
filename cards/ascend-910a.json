@@ -11,12 +11,12 @@
       "maintainers": ["sentcat7"],
       "status": "verified",
       "verifiedAt": "2026-12-16",
-      "summary": "Qwen-Image 2.1 的昇腾 910A 社区适配，提供文生图、参考图编辑及可选双卡编码器部署，包含依赖校验、干净环境验收和实测记录。",
+      "summary": "Qwen-Image 2.1 的昇腾 910A 社区适配，提供文生图、参考图编辑及 8 卡宿主机上的双卡实例部署，包含依赖校验、干净环境验收和实测记录。",
       "scope": ["图片生成", "参考图编辑", "模型适配"],
       "frameworks": ["PyTorch", "torch_npu", "Diffusers"],
       "highlights": [
-        "DiT 使用 NPU fp16，文本/视觉编码器可使用独立 NPU，VAE 使用 CPU fp32",
-        "2026-12-16 在干净 Python 3.11 虚拟环境通过依赖校验及端到端文生图/参考图编辑验收（8×Ascend 910A、CANN 9.1.0、torch 2.7.1 + torch_npu 2.7.1.post8、diffusers 0.43.0）"
+        "8 卡 Ascend 910A 宿主机上的双卡实例：1 卡 DiT（fp16）+ 1 卡文本/视觉编码器（fp16），VAE 使用 CPU fp32",
+        "2026-12-16 在干净 Python 3.11 虚拟环境通过依赖校验及端到端文生图/参考图编辑验收（CANN 9.1.0、torch 2.7.1 + torch_npu 2.7.1.post8、diffusers 0.43.0）"
       ],
       "links": [
         {"label": "干净环境验收记录", "url": "https://github.com/sentcat7/qwen-image-ascend/blob/main/docs/CLEAN_ROOM_VERIFICATION.md"},

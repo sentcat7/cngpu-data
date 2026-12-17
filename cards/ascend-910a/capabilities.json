@@ -20,14 +20,14 @@
         "ascend",
         "npu"
       ],
-      "summary": "Community adaptation of Qwen-Image 2.1 text-to-image and reference-image editing on Ascend 910A (32 GB HBM, CANN 9.1.0, PyTorch 2.7.1 + torch_npu 2.7.1.post8, diffusers 0.43.0): NPU FP16 DiT, optional second-NPU FP16 text/vision encoder (QWEN_GPU_TE), CPU FP32 VAE decode, real cos/sin RoPE patch, chunked SDPA workaround, and 32/64/96/128 text-length bucketing.",
+      "summary": "Community adaptation of Qwen-Image 2.1 text-to-image and reference-image editing on Ascend 910A, validated with a dual-card instance on an 8-card 32 GB host (1 NPU DiT + 1 NPU text/vision encoder, VAE on CPU; CANN 9.1.0, PyTorch 2.7.1 + torch_npu 2.7.1.post8, diffusers 0.43.0): NPU FP16 DiT, FP16 second-NPU encoder (QWEN_GPU_TE), real cos/sin RoPE patch, chunked SDPA workaround, and 32/64/96/128 text-length bucketing.",
       "source_repo": "sentcat7/qwen-image-ascend",
       "repo_path": "worker/qwen_diffusers_worker.py",
       "python_module": "diffusers",
       "install": "git clone https://github.com/sentcat7/qwen-image-ascend && cd qwen-image-ascend && python3 -m pip install torch==2.7.1 torch_npu==2.7.1.post8 && python3 -m pip install -r requirements.txt && python3 tools/verify_dependencies.py",
-      "snippet": "source /usr/local/Ascend/cann-9.1.0/set_env.sh && QWEN_GPU=0 QWEN_PORT_BASE=18700 QWEN_MODEL=./Qwen-Image-2.1 ./worker/serve-qwen-diffworker.sh",
+      "snippet": "source /usr/local/Ascend/cann-9.1.0/set_env.sh && QWEN_GPU=0 QWEN_GPU_TE=1 QWEN_PORT_BASE=18700 QWEN_MODEL=./Qwen-Image-2.1 ./worker/serve-qwen-diffworker.sh",
       "verify_cmd": "python3 tools/verify_dependencies.py",
-      "reference_metrics": "Clean-room verified on 8x Ascend 910A (CANN 9.1.0, Python 3.11.16, torch 2.7.1 / torch_npu 2.7.1.post8, diffusers 0.43.0, transformers 5.17.0) on 2026-12-16: T2I 1024x1024 40-step 105.37 s; reference edit 768x768 condition_resolution=512 40-step 741.82 s (cold shape compile, non-SLA). Historical single-card T2I 1024x1024 40-step: 179 s, 15.4 GB peak HBM.",
+      "reference_metrics": "Clean-room verified on an 8-card Ascend 910A host using a dual-card instance (1 NPU DiT, 1 NPU text/vision encoder, VAE on CPU; CANN 9.1.0, Python 3.11.16, torch 2.7.1 / torch_npu 2.7.1.post8, diffusers 0.43.0, transformers 5.17.0) on 2026-12-16: T2I 1024x1024 40-step 105.37 s; reference edit 768x768 condition_resolution=512 40-step 741.82 s (cold shape compile, non-SLA). Historical single-card T2I 1024x1024 40-step: 179 s, 15.4 GB peak HBM.",
       "verified_by": "local-hw"
     },
     {
